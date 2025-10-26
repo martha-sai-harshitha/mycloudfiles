@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cloud Files (Client-Side)</title>
+    
+    <!-- Google Fonts & Font Awesome for Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Link to your external CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-cloud"></i>
+                <h1>My Cloud Files</h1>
+            </div>
+            <button class="action-btn" id="uploadBtn">
+                <i class="fas fa-upload"></i> Upload File
+            </button>
+            <button class="action-btn secondary" id="addFolderBtn">
+                <i class="fas fa-folder-plus"></i> New Folder
+            </button>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#" class="nav-item active"><i class="fas fa-folder"></i> My Files</a></li>
+                    <li><a href="#" class="nav-item"><i class="fas fa-users"></i> Shared with Me</a></li>
+                    <li><a href="#" class="nav-item"><i class="fas fa-star"></i> Starred</a></li>
+                    <li><a href="#" class="nav-item"><i class="fas fa-trash"></i> Trash</a></li>
+                </ul>
+            </nav>
+            <div class="storage-status">
+                <p>Storage</p>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 35%;"></div>
+                </div>
+                <small>Using Local Storage</small>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search for files or folders">
+                </div>
+                <div class="user-profile">
+                    <i class="fas fa-bell"></i>
+                    <img src="https://i.pravatar.cc/40" alt="User Avatar" class="avatar">
+                </div>
+            </header>
+
+            <!-- Breadcrumb for navigation -->
+            <div class="breadcrumb" id="breadcrumb"></div>
+
+            <!-- File and Folder Grid -->
+            <section class="files-section">
+                <div class="file-grid" id="fileGrid"></div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Modals -->
+
+    <!-- Upload File Modal -->
+    <div class="modal-overlay" id="uploadFileModal">
+        <div class="modal">
+            <h3>Upload a File</h3>
+            <form class="modal-form" id="uploadFileForm">
+                <div class="form-group">
+                    <label for="fileUploadInput">Select a file from your computer</label>
+                    <input type="file" id="fileUploadInput" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="modal-btn secondary" data-close>Cancel</button>
+                    <button type="submit" class="modal-btn primary">Upload</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Add Folder Modal -->
+    <div class="modal-overlay" id="addFolderModal">
+        <div class="modal">
+            <h3>Create New Folder</h3>
+            <form class="modal-form" id="addFolderForm">
+                <div class="form-group">
+                    <label for="folderNameInput">Folder Name</label>
+                    <input type="text" id="folderNameInput" required placeholder="Untitled Folder">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="modal-btn secondary" data-close>Cancel</button>
+                    <button type="submit" class="modal-btn primary">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+     
+    <div class="modal-overlay" id="confirmDeleteModal">
+        <div class="modal">
+            <h3>Confirm Deletion</h3>
+            <p>Are you sure you want to delete <strong id="itemNameToDelete"></strong>? This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button type="button" class="modal-btn secondary" data-close>Cancel</button>
+                <button type="button" class="modal-btn danger" id="confirmDeleteBtn">Delete</button>
+            </div>
+        </div>
+    </div>
+ 
+    <script src="script.js"></script>
+</body>
+</html>
+
