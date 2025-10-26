@@ -72,6 +72,28 @@ Simply open index.html in your web browser.
 bash
 Copy code
 mycloudfiles/
+🔮 Future Enhancements
+
+🚧 Phase 2 (Backend Integration with Node.js + MySQL)
+
+Add authentication (login/register)
+
+Store user data and files in MySQL
+
+Real file upload/download via Express server
+
+🚀 Phase 3 (React Frontend Integration)
+
+Convert to React components
+
+Use API endpoints for file/folder management
+
+Modern dashboard UI
+
+🧑‍💻 Author
+
+Martha Sai Harshitha
+👩‍💻 Fullstack Web Developer | B.Tech CSE Student
 │
 ├── index.html         # Main UI page
 ├── style.css          # All styles and layout
